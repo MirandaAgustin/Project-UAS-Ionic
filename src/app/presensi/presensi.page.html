@@ -1,0 +1,87 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Presensi · {{namaKelas}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="tambahMuridBaru()">
+        <ion-icon slot="icon-only" name="person-add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-item lines="full">
+    <ion-icon slot="start" name="calendar-outline" color="primary"></ion-icon>
+    <ion-label>Tanggal</ion-label>
+    <ion-datetime-button datetime="datetime-picker"></ion-datetime-button>
+  </ion-item>
+
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime
+        id="datetime-picker"
+        presentation="date"
+        [value]="selectedDate"
+        [min]="minDate"
+        [max]="todayStr"
+        (ionChange)="onDateChange($event)">
+      </ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+  <ion-item color="success" lines="none" *ngIf="alreadySaved" class="ion-margin-top">
+    <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+    <ion-label class="ion-text-wrap">Data presensi tanggal ini sudah tersimpan.</ion-label>
+  </ion-item>
+
+  <div class="ion-padding">
+    <ion-button expand="block" fill="outline" color="primary" (click)="tandaiSemua('Hadir')" *ngIf="!alreadySaved || isUnlocked">
+      <ion-icon name="checkmark-done-outline" slot="start"></ion-icon>
+      Tandai Semua Hadir
+    </ion-button>
+    <ion-button expand="block" color="warning" (click)="bukaKunci()" *ngIf="alreadySaved && !isUnlocked">
+      <ion-icon name="lock-open-outline" slot="start"></ion-icon>
+      Buka Kunci untuk Edit
+    </ion-button>
+  </div>
+
+  <ion-list>
+    <ion-item-group *ngFor="let item of siswa">
+      <ion-item lines="none">
+        <ion-label>
+          <h2>{{ item.nama }}</h2>
+          <p>{{ item.jenis_kelamin }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-segment
+          [(ngModel)]="item.status"
+          [color]="getSegmentColor(item.status)"
+          mode="md"
+          [disabled]="alreadySaved && !isUnlocked">
+          <ion-segment-button value="Hadir">
+            <ion-label>Hadir</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Izin">
+            <ion-label>Izin</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Sakit">
+            <ion-label>Sakit</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="Alpha">
+            <ion-label>Alpha</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" *ngIf="!alreadySaved || isUnlocked">
+    <ion-fab-button color="primary" (click)="simpanSemua()">
+      <ion-icon name="save-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

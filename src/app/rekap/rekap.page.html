@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Rekap · {{namaKelas}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-item lines="full">
+    <ion-button fill="clear" slot="start" (click)="prevMonth()">
+      <ion-icon name="chevron-back-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-label class="ion-text-center">
+      <h2><strong>{{getMonthName()}}</strong></h2>
+    </ion-label>
+    <ion-button fill="clear" slot="end" (click)="nextMonth()" [disabled]="isCurrentMonth()">
+      <ion-icon name="chevron-forward-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </ion-item>
+
+  <ion-card color="primary">
+    <ion-card-header>
+      <ion-card-subtitle>Ringkasan Kelas</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-text-center">
+          <ion-col>
+            <h2><strong>{{ringkasan.persen_hadir || 0}}%</strong></h2>
+            <small>Kehadiran</small>
+          </ion-col>
+          <ion-col>
+            <h2><strong>{{ringkasan.hadir || 0}}</strong></h2>
+            <small>Hadir</small>
+          </ion-col>
+          <ion-col>
+            <h2><strong>{{ringkasan.izin || 0}}</strong></h2>
+            <small>Izin</small>
+          </ion-col>
+          <ion-col>
+            <h2><strong>{{ringkasan.sakit || 0}}</strong></h2>
+            <small>Sakit</small>
+          </ion-col>
+          <ion-col>
+            <h2><strong>{{ringkasan.alpha || 0}}</strong></h2>
+            <small>Alpha</small>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list-header>
+    <ion-label>Detail Per Siswa</ion-label>
+  </ion-list-header>
+
+  <ion-list *ngIf="siswa.length === 0">
+    <ion-item lines="none">
+      <ion-label class="ion-text-center ion-padding">
+        <ion-icon name="bar-chart-outline" color="medium"></ion-icon>
+        <h3>Belum ada data</h3>
+        <p>Data rekap belum tersedia untuk bulan ini</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="siswa.length > 0">
+    <ion-item *ngFor="let s of siswa" lines="full">
+      <ion-label class="ion-text-wrap">
+        <h2>{{s.nama}}</h2>
+        <p>{{s.jenis_kelamin}}</p>
+        <ion-progress-bar [value]="s.persen_hadir / 100" [color]="getProgressColorName(s.persen_hadir)"
+          class="ion-margin-top ion-margin-bottom">
+        </ion-progress-bar>
+        <p>
+          <ion-text color="success">H: {{s.hadir}}</ion-text> &nbsp;
+          <ion-text color="tertiary">I: {{s.izin}}</ion-text> &nbsp;
+          <ion-text color="warning">S: {{s.sakit}}</ion-text> &nbsp;
+          <ion-text color="danger">A: {{s.alpha}}</ion-text>
+        </p>
+      </ion-label>
+      <ion-badge slot="end" [color]="getProgressColorName(s.persen_hadir)">
+        {{s.persen_hadir}}%
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

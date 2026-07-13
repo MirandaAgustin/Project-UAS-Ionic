@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/tabs/profil">
+        <ion-icon slot="icon-only" name="person-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>{{greeting}}</ion-label>
+    </ion-list-header>
+    <ion-item lines="none">
+      <ion-label>
+        <h2><strong>{{namaGuru}}</strong></h2>
+        <p>Wali Kelas: {{namaKelas}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-item color="warning" lines="none" *ngIf="!sudahAbsen" class="ion-margin-horizontal ion-margin-bottom" style="border-radius: 8px;">
+    <ion-icon name="warning-outline" slot="start"></ion-icon>
+    <ion-label class="ion-text-wrap">
+      <p>Anda belum mengisi presensi hari ini.</p>
+    </ion-label>
+    <ion-button slot="end" routerLink="/tabs/presensi" fill="clear" color="dark">
+      Isi
+    </ion-button>
+  </ion-item>
+
+  <ion-list-header>
+    <ion-label>Ringkasan — {{getTodayFormatted()}}</ion-label>
+  </ion-list-header>
+
+  <ion-grid class="ion-padding-horizontal">
+    <ion-row>
+      <ion-col size="6">
+        <ion-card color="primary">
+          <ion-card-header>
+            <ion-card-subtitle>Total Siswa</ion-card-subtitle>
+            <ion-card-title>{{totalSiswa}}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card color="success">
+          <ion-card-header>
+            <ion-card-subtitle>Hadir</ion-card-subtitle>
+            <ion-card-title>{{hadir}}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card color="tertiary">
+          <ion-card-header>
+            <ion-card-subtitle>Izin</ion-card-subtitle>
+            <ion-card-title>{{izin}}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card color="warning">
+          <ion-card-header>
+            <ion-card-subtitle>Sakit</ion-card-subtitle>
+            <ion-card-title>{{sakit}}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+      <ion-col size="4">
+        <ion-card color="danger">
+          <ion-card-header>
+            <ion-card-subtitle>Alpha</ion-card-subtitle>
+            <ion-card-title>{{alpha}}</ion-card-title>
+          </ion-card-header>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list-header>
+    <ion-label>Status Kehadiran Siswa</ion-label>
+  </ion-list-header>
+
+  <ion-list>
+    <ion-item *ngFor="let s of siswaStatus">
+      <ion-label>
+        <h2>{{ s.nama }}</h2>
+        <p>{{ s.nisn }}</p>
+      </ion-label>
+      <ion-badge slot="end"
+        [color]="s.status === 'Hadir' ? 'success' :
+                 (s.status === 'Izin' ? 'tertiary' :
+                 (s.status === 'Sakit' ? 'warning' :
+                 (s.status === 'Alpha' ? 'danger' : 'medium')))">
+        {{ s.status || 'Belum' }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
